@@ -82,7 +82,7 @@ mark{background:var(--hl);color:var(--hl-text);border-radius:3px;padding:0 2px;}
 ::-webkit-scrollbar-thumb{background:var(--border);border:3px solid transparent;background-clip:padding-box;border-radius:8px;}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted);border:3px solid transparent;background-clip:padding-box;}
 *{scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
-#app{position:fixed;inset:0;display:flex;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:radial-gradient(900px 500px at 12% -8%, var(--glow1), transparent 60%),radial-gradient(800px 600px at 108% 112%, var(--glow2), transparent 60%),var(--bg);}
+#app{position:fixed;inset:0;height:var(--vvh,100%);display:flex;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:radial-gradient(900px 500px at 12% -8%, var(--glow1), transparent 60%),radial-gradient(800px 600px at 108% 112%, var(--glow2), transparent 60%),var(--bg);}
 #sidebar{width:var(--sbw);flex:none;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,var(--panel),var(--bg) 140%);border-right:1px solid var(--border);transition:margin-left .22s ease;}
 #app.sb-closed #sidebar{margin-left:calc(var(--sbw) * -1 - 1px);}
 .sb-top{display:flex;align-items:center;gap:8px;padding:14px 12px 10px 16px;}
@@ -486,6 +486,14 @@ html[data-group="light"] #stage{box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 1px
 #propsPane .set-row input[type=range]{width:92px;}
 #propsPane .libsel{max-width:130px;}
 #prClose{display:none;}
+.stepnum{display:inline-flex;align-items:center;gap:4px;flex:none;}
+.stepnum .ib{width:26px;height:26px;border:1px solid var(--border);background:var(--panel);font-size:15px;font-weight:700;line-height:1;color:var(--text);}
+.stepnum .ib:hover{border-color:var(--accent);color:var(--accent);}
+.stepnum .num{width:52px;text-align:center;}
+.set-row.rngrow{padding-top:0;}
+.set-row.rngrow .slab{flex:0 0 40px;}
+.set-row.rngrow input[type=range]{flex:1;width:auto;max-width:none;}
+@media (min-width:1100px) and (max-width:1240px){#propsPane{width:264px;}#propsPane .libsel{max-width:118px;}}
 @media (max-width:1099.98px){
 #propsPane{position:fixed;right:0;top:0;bottom:0;z-index:60;width:min(320px,88vw);transform:translateX(104%);transition:transform .24s ease;padding-top:calc(env(safe-area-inset-top) + 8px);box-shadow:-14px 0 44px rgba(0,0,0,.4);}
 #app.props-open #propsPane{transform:translateX(0);}
@@ -616,7 +624,7 @@ setTimeout(function(){
 <div id="app" data-mode="edit" class="sb-closed no-deck">
   <aside id="sidebar" aria-label="Slides and decks">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>folio<span class="cursor">▍</span><span class="ver">v1.0</span></div>
+      <div class="brand"><span class="pr">❯</span>folio<span class="cursor">▍</span><span class="ver">v1.2</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -739,7 +747,7 @@ setTimeout(function(){
   <div id="setAppearance">
     <div id="themeGrid"></div>
     <div class="pop-div"></div><div class="pop-title">TYPEFACE</div><div id="fontRows"></div>
-    <div class="pop-foot">Web typefaces load when online; offline they fall back to system mono. All console choices are monospaced. Slide text fonts are set per object in Props.</div>
+    <div class="pop-foot">Web typefaces load when online; offline they fall back to system mono. All console choices are monospaced. Slide text fonts are set per object in Props — the last four you use stay at the top of the picker.</div>
   </div>
   <div id="setEditor" hidden>
     <div class="pop-title">EDITOR</div>
@@ -770,7 +778,7 @@ setTimeout(function(){
     <label class="gh-f"><span>Name in folio</span><input id="ghName" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="the repository's name"></label>
     <label class="gh-f"><span>Access key</span><input id="ghToken" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
     <label class="gh-f"><span>Repository</span><input id="ghRepo" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="owner/repository"></label>
-    <label class="gh-f"><span>Branch</span><input id="ghBranch" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="main"></label>
+    <label class="gh-f"><span>Branch</span><input id="ghBranch" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="default branch"></label>
     <label class="gh-f"><span>Folder in repository</span><input id="ghRoot" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="whole repository"></label>
     <div class="gh-btns"><button id="ghLink" class="primary" type="button">Add repository</button></div>
     <div id="ghMsg" class="gh-msg"></div>
@@ -782,7 +790,7 @@ setTimeout(function(){
     <button class="menu-row danger" id="ghDisconnect" type="button"><span id="ghDisconnectIco"></span><span class="mlab">Disconnect — clear the key from this device</span></button>
     <details class="gh-help"><summary>How to create an access key</summary>
       <ol>
-        <li>On github.com, create a <b>private</b> repository for your decks (e.g. <code>my-decks</code>).</li>
+        <li>On github.com, create a <b>private</b> repository for your decks (e.g. <code>my-decks</code>). A brand-new empty repository is fine — folio initializes it on the first sync.</li>
         <li>Open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> and tap <b>Generate new token</b>.</li>
         <li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick your decks repository. Set an expiry date.</li>
         <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
@@ -798,7 +806,7 @@ setTimeout(function(){
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export deck as PDF / PNG / PPTX…</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">folio v1.0 · decks stored on this device</div>
+    <div class="pop-foot" id="setStats">folio v1.2 · decks stored on this device</div>
   </div>
 </div>
 
@@ -1094,16 +1102,21 @@ function layoutEls(layout,d){
   if(layout==="title"){els.push(T(m,h*.36,w-2*m,h*.2,64,"Presentation title",true));els.push(T(m,h*.58,w-2*m,h*.12,28,"Subtitle · your name · date"));}
   else if(layout==="content"){els.push(T(m,m,w-2*m,h*.13,44,"Slide title",true));var b=T(m,h*.28,w-2*m,h*.6,28,"First point\nSecond point\nThird point");b.style.list="bullet";els.push(b);}
   else if(layout==="two"){els.push(T(m,m,w-2*m,h*.13,44,"Slide title",true));var cw=(w-3*m)/2;els.push(T(m,h*.28,cw,h*.6,24,"Left column"));els.push(T(2*m+cw,h*.28,cw,h*.6,24,"Right column"));}
+  if(d&&d.memory&&d.memory.text){
+    var mem=d.memory.text;
+    els.forEach(function(e){if(mem.font)e.style.font=mem.font;if(mem.color)e.style.color=mem.color;});
+  }
   return els;
 }
 function newSlide(layout,d){
   var s={id:uid(),layout:layout||"blank",hidden:false,section:"",bg:null,transition:{type:"fade",dur:.5},notes:"",elements:[],created:Date.now(),edited:Date.now()};
-  if(d)s.elements=layoutEls(s.layout,d);
+  if(d){s.elements=layoutEls(s.layout,d);if(d.memory&&d.memory.bg)s.bg=clone(d.memory.bg);}
   return s;
 }
 function newDeck(title,template){
   var d={id:uid(),title:title||"Untitled deck",version:1,size:"16:9",
     design:{bg:"#0f131d",bg2:"#1a2130",bgType:"gradient",angle:135,image:null,font:"helv",accent:"#82aaff",text:"#d7dce8",footer:"",logo:null,numbers:true},
+    memory:{text:{font:null,color:null,size:null},bg:null},
     media:{},slides:[],created:Date.now(),edited:Date.now()};
   var layouts,i,s;
   if(template==="pitch"){layouts=["title","content","content","two","content"];
@@ -1125,19 +1138,24 @@ function newDeck(title,template){
 /* ================= state ================= */
 var S={
   decks:{},deckId:null,slideId:null,sel:{},bulk:{},
-  prefs:{theme:"midnight",font:"sf",fs:15,rulers:true,snap:true,guides:true,grid:false,thumb:100,margin:12,crt:true,snd:true,type:false,mix:true,spell:"",filter:"deck",sort:"manual",favs:[],templates:[],ghAuto:true,ghDelay:4,ghRemember:false},
+  prefs:{theme:"midnight",font:"sf",fs:15,rulers:true,snap:true,guides:true,grid:false,thumb:100,margin:12,crt:true,snd:true,type:false,mix:true,spell:"",filter:"deck",sort:"manual",favs:[],templates:[],recentSlide:[],recentConsole:[],ghAuto:true,ghDelay:4,ghRemember:false},
   ui:{query:"",selectMode:false,zoom:0,fit:true,icons:false,sorter:false,draw:false,editing:null,clip:null,presenting:false,focus:false,propsOpen:false},
   gh:{repos:[],active:null,token:null,linked:false,head:null,lastTree:{},pushedMedia:{},pending:false,syncing:false,deleted:[]}
 };
-var MEDIA={}; // id -> {blob,url,name,type,w,h}
+var MEDIA={};
 function deck(){return S.deckId?S.decks[S.deckId]||null:null;}
 function slide(){var d=deck();if(!d)return null;for(var i=0;i<d.slides.length;i++)if(d.slides[i].id===S.slideId)return d.slides[i];return null;}
 function slideIndex(){var d=deck();if(!d)return -1;for(var i=0;i<d.slides.length;i++)if(d.slides[i].id===S.slideId)return i;return -1;}
 function selEls(){var s=slide(),out=[];if(!s)return out;for(var i=0;i<s.elements.length;i++)if(S.sel[s.elements[i].id])out.push(s.elements[i]);return out;}
 function selCount(){return Object.keys(S.sel).length;}
 function setSel(ids){S.sel={};for(var i=0;i<ids.length;i++)S.sel[ids[i]]=true;renderCanvasSel();renderProps();renderStatus();}
-function addSel(ids){for(var i=0;i<ids.length;i++)S.sel[ids[i]]=true;renderCanvasSel();renderProps();}
 function findSlideDeck(sid){for(var k in S.decks){var d=S.decks[k];for(var i=0;i<d.slides.length;i++)if(d.slides[i].id===sid)return{d:d,s:d.slides[i],i:i};}return null;}
+function trackFont(which,id){
+  var arr=S.prefs[which]||[];
+  var i=arr.indexOf(id);if(i>=0)arr.splice(i,1);
+  arr.unshift(id);if(arr.length>4)arr.length=4;
+  S.prefs[which]=arr;kvSet("prefs",S.prefs);
+}
 
 /* ================= sound ================= */
 var AC=null,MASTER=null,lastKey=0;
@@ -1281,18 +1299,9 @@ function decksAll(){
   if(lsFallback){var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("folio.deck.")===0)out.push(JSON.parse(localStorage.getItem(k)));}}catch(e){}return Promise.resolve(out);}
   return req(store("decks","readonly").getAll());
 }
-function mediaPutRec(rec){
-  if(lsFallback)return Promise.resolve();
-  return req(store("media","readwrite").put(rec));
-}
-function mediaDelRec(id){
-  if(lsFallback)return Promise.resolve();
-  return req(store("media","readwrite").delete(id));
-}
-function mediaAll(){
-  if(lsFallback)return Promise.resolve([]);
-  return req(store("media","readonly").getAll());
-}
+function mediaPutRec(rec){if(lsFallback)return Promise.resolve();return req(store("media","readwrite").put(rec));}
+function mediaDelRec(id){if(lsFallback)return Promise.resolve();return req(store("media","readwrite").delete(id));}
+function mediaAll(){if(lsFallback)return Promise.resolve([]);return req(store("media","readonly").getAll());}
 function putMedia(id,blob,name,type,w,h){
   var url=URL.createObjectURL(blob);
   if(MEDIA[id])URL.revokeObjectURL(MEDIA[id].url);
@@ -1344,6 +1353,8 @@ function sanitizeDeck(raw){
   d.title=String(d.title||"Imported deck").slice(0,80);
   d.size=d.size==="4:3"?"4:3":"16:9";
   if(!d.design||typeof d.design!=="object")d.design=newDeck("x").design;
+  if(!d.memory||typeof d.memory!=="object")d.memory={text:{},bg:null};
+  if(!d.memory.text||typeof d.memory.text!=="object")d.memory.text={};
   d.media=d.media&&typeof d.media==="object"?d.media:{};
   d.slides=Array.isArray(d.slides)?d.slides:[];
   d.created=+d.created||Date.now();d.edited=+d.edited||Date.now();
@@ -1406,7 +1417,7 @@ function undo(){
   var h=undoStack.pop();if(!h)return false;
   var cur=S.decks[h.id];if(cur)h.after=clone(cur);
   redoStack.push(h);
-  if(S.decks[h.id]||h.before){S.decks[h.id]=clone(h.before);restoreDeck(clone(h.before));}
+  restoreDeck(clone(h.before));
   lastTag=null;histButtons();return true;
 }
 function redo(){
@@ -1799,6 +1810,13 @@ function buildEditorShell(){
   on(stageEl,"pointerdown",onStageDown);
   on(stageEl,"dblclick",onStageDbl);
   on(stageEl,"contextmenu",function(e){e.preventDefault();});
+  if("ResizeObserver" in window){
+    var roPending=false;
+    new ResizeObserver(function(){
+      if(roPending)return;roPending=true;
+      requestAnimationFrame(function(){roPending=false;if(S.ui.fit&&!S.ui.presenting&&wrap.clientWidth>0)fitZoom();});
+    }).observe(wrap);
+  }
 }
 function setZoom(z,fitMode){
   z=clamp(z,.08,4);S.ui.zoom=z;S.ui.fit=fitMode;
@@ -1813,7 +1831,8 @@ function setZoom(z,fitMode){
 function fitZoom(){
   var d=deck();if(!d||!wrap)return;
   var sz=slideSize(d),pad=S.prefs.margin*2.2;
-  var aw=wrap.clientWidth-pad*2-(S.prefs.rulers?22:0),ah=wrap.clientHeight-pad*2-(S.prefs.rulers?18:0);
+  var wr=wrap.getBoundingClientRect();
+  var aw=wr.width-pad*2-(S.prefs.rulers?22:0),ah=wr.height-pad*2-(S.prefs.rulers?18:0);
   if(aw<50||ah<50){setZoom(.3,true);return;}
   setZoom(Math.min(aw/sz.w,ah/sz.h),true);
 }
@@ -2149,8 +2168,12 @@ function delSlides(ids){
 }
 function addText(){
   var d=deck();if(!d){toast("Open a deck first",{kind:"info"});return;}
+  var mem=(d.memory&&d.memory.text)||{};
   var sz=slideSize(d),e=baseEl("text",sz.w/2-260,sz.h/2-60,520,120);
-  e.text="";e.style=defStyle();e.style.font=d.design.font;e.style.size=34;
+  e.text="";e.style=defStyle();
+  e.style.font=mem.font||d.design.font;
+  e.style.size=mem.size||34;
+  e.style.color=mem.color||null;
   mutate(function(){slide().elements.push(e);});
   setSel([e.id]);refreshCanvas();
   setTimeout(function(){startTextEdit(e.id);},60);
@@ -2205,7 +2228,7 @@ async function addImages(files){
     putMedia(mid,blob,f.name,f.type,w,h);
     d.media[mid]={name:f.name,type:f.type,w:w,h:h};
     if(imgMode==="bg"){
-      mutate(function(){var s=slide();s.bg=Object.assign({},s.bg||deck().design,{bgType:"image",image:mid});});
+      mutate(function(dd){var s=slide();s.bg=Object.assign({},s.bg||dd.design,{bgType:"image",image:mid});dd.memory.bg=clone(s.bg);});
     } else if(imgMode==="logo"){
       mutate(function(dd){dd.design.logo=mid;});
     } else if(imgMode==="replace"&&selEls()[0]&&selEls()[0].type==="image"){
@@ -2484,15 +2507,42 @@ function pclr(k,val,auto){return(auto?'<button type="button" class="mini" data-a
 function pnum(k,val){return '<input class="num" type="number" data-k="'+k+'" value="'+Math.round(val)+'">';}
 function ptxt(k,val,ph){return '<input class="txt" type="text" data-k="'+k+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'">';}
 function pib(c,icon,label,onv){return '<button class="ib'+(onv?" on":"")+'" data-cmd="'+c+'" title="'+label+'" aria-label="'+label+'">'+icon+"</button>";}
+function fontSelectHTML(k,cur){
+  var rec=(S.prefs.recentSlide||[]).filter(function(id){return SLIDE_FONTS.some(function(f){return f[0]===id;});});
+  var opt=function(f){return '<option value="'+f[0]+'"'+(f[0]===cur?" selected":"")+">"+esc(f[1])+"</option>";};
+  var h='<span class="selwrap"><select class="libsel" data-k="'+k+'" aria-label="Font">';
+  if(rec.length)h+='<optgroup label="Recently used">'+rec.map(function(id){return opt(fontById(id,SLIDE_FONTS));}).join("")+"</optgroup>";
+  h+='<optgroup label="All fonts">'+SLIDE_FONTS.map(opt).join("")+"</optgroup></select></span>";
+  return h;
+}
+function sizeRows(k,val,min,max){
+  var v=Math.round(val);
+  return '<div class="set-row"><span class="slab">Size</span><span class="stepnum">'+
+    '<button type="button" class="ib sm" data-step="'+k+'|-1" aria-label="Decrease size by one">−</button>'+
+    '<input class="num" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" step="1" data-k="'+k+'" value="'+v+'" aria-label="Size in pixels">'+
+    '<button type="button" class="ib sm" data-step="'+k+'|1" aria-label="Increase size by one">+</button></span>'+
+    '<span class="sval" data-v="'+k+'">'+v+'px</span></div>'+
+    '<div class="set-row rngrow"><span class="slab"></span><input type="range" data-k="'+k+'" min="'+min+'" max="'+max+'" step="1" value="'+v+'" aria-label="Size slider"></div>';
+}
+function modelSize(k){
+  var e=selEls()[0];
+  if(k==="st.size")return(e&&e.style&&e.style.size)||30;
+  return(e&&e.size)||20;
+}
+function syncSize(k,v,force){
+  var pane=$("propsPane");
+  var ins=pane.querySelectorAll('[data-k="'+k+'"]');
+  for(var i=0;i<ins.length;i++){if(force||ins[i]!==document.activeElement)ins[i].value=Math.round(v);}
+  var sv=pane.querySelector('[data-v="'+k+'"]');if(sv)sv.textContent=Math.round(v)+"px";
+}
 function renderProps(force){
   var p=$("propsPane"),d=deck(),s=slide();
   if(!d||!s){p.innerHTML="";lastPropsKey="";return;}
   var list=selEls();
-  var key=(list.length?list.map(function(e){return e.id+e.type;}).join(","):"slide")+":"+s.id+":"+S.slideId;
+  var key=(list.length?list.map(function(e){return e.id+e.type;}).join(","):"slide")+":"+s.id+":"+S.slideId+":"+S.prefs.recentSlide.join(",");
   if(!force&&key===lastPropsKey)return;
   lastPropsKey=key;
   var h='<div class="pr-head">'+(list.length?(list.length>1?list.length+" OBJECTS":list[0].type.toUpperCase()):"SLIDE & DECK")+'<span class="spacer"></span><button class="ib sm" id="prClose" aria-label="Close properties">'+IC.x+"</button></div>";
-  var fontOpts=SLIDE_FONTS.map(function(f){return[f[0],f[1]];});
   if(!list.length){
     var bg=s.bg||d.design;
     h+='<div class="pop-title">SLIDE</div>';
@@ -2506,7 +2556,7 @@ function renderProps(force){
     h+=prow("Hidden in show",psw("sl.hidden",s.hidden));
     h+='<div class="pop-title">DECK · MASTER</div>';
     h+=prow("Slide size",psel("dk.size",[["16:9","16:9 widescreen"],["4:3","4:3 classic"]],d.size));
-    h+=prow("Master font",psel("dk.font",fontOpts,d.design.font));
+    h+=prow("Master font",fontSelectHTML("dk.font",d.design.font));
     h+=prow("Accent",pclr("dk.accent",d.design.accent));
     h+=prow("Text colour",pclr("dk.text",d.design.text));
     h+=prow("Deck background",pclr("dk.bg",d.design.bg));
@@ -2514,6 +2564,7 @@ function renderProps(force){
     h+=prow("Footer",ptxt("dk.footer",d.design.footer,"shown on every slide"));
     h+=prow("Slide numbers",psw("dk.numbers",d.design.numbers));
     h+='<div class="btnrow"><button class="mini" data-cmd="logo">'+IC.image+' Logo</button><button class="mini" data-cmd="saveTemplate">'+IC.cards+" Save template</button></div>";
+    h+='<div class="pop-foot">Font and colour changes you make on slides carry over to the next slide you add.</div>';
     h+='<div class="pop-div"></div><div class="btnrow"><button class="mini" data-cmd="newSlide">'+IC.plus+' Slide</button><button class="mini" data-cmd="sorter">'+IC.sorter+' Sorter</button><button class="mini" data-cmd="present">'+IC.eye+" Present</button></div>";
   } else {
     var e=list[0],multi=list.length>1,st=e.style||{};
@@ -2524,8 +2575,8 @@ function renderProps(force){
     h+=prow("Opacity",prng("el.opacity",0,100,1,Math.round((e.opacity==null?1:e.opacity)*100),"%"));
     if(e.type==="text"&&!multi){
       h+='<div class="pop-title">TEXT</div>';
-      h+=prow("Font",psel("st.font",fontOpts,st.font||d.design.font));
-      h+=prow("Size",prng("st.size",10,160,1,st.size||30,"px"));
+      h+=prow("Font",fontSelectHTML("st.font",st.font||d.design.font));
+      h+=sizeRows("st.size",st.size||30,6,400);
       h+=prow("Colour",pclr("st.color",st.color||d.design.text,true));
       h+=prow("Highlight",pclr("st.highlight",st.highlight||"#ffe14d",true));
       h+='<div class="btnrow">'+pib("fmt:bold","<b>B</b>","Bold",st.bold)+pib("fmt:italic","<i>I</i>","Italic",st.italic)+pib("fmt:underline","<u>U</u>","Underline",st.underline)+pib("fmt:strike","<s>S</s>","Strike",st.strike)+pib("fmt:alignL",IC.alignL,"Align left",st.align==="left")+pib("fmt:alignC",IC.alignC,"Align centre",st.align==="center")+pib("fmt:alignR",IC.alignR,"Align right",st.align==="right")+"</div>";
@@ -2560,7 +2611,7 @@ function renderProps(force){
       h+=prow("Rows",prng("el.rows",1,10,1,e.rows||3,""));
       h+=prow("Columns",prng("el.cols",1,8,1,e.cols||3,""));
       h+=prow("Header row",psw("el.header",e.header!==false));
-      h+=prow("Text size",prng("el.size",10,48,1,e.size||20,"px"));
+      h+=sizeRows("el.size",e.size||20,6,120);
       h+='<div class="pop-foot">Double-tap a cell to type in it.</div>';
     }
     if(e.type==="draw"&&!multi){
@@ -2591,6 +2642,12 @@ function renderProps(force){
 function applyProp(k,v,inputEl){
   var d=deck(),s=slide();if(!d||!s)return;
   var list=selEls(),e=list[0],numv=parseFloat(v),co="prop:"+k;
+  var isSize=(k==="st.size"||k==="el.size");
+  if(isSize){
+    if(isNaN(numv))return;
+    numv=clamp(numv,6,k==="st.size"?400:120);
+    v=numv;
+  }
   if(k.indexOf("el.")===0&&e){
     var key=k.slice(3);
     mutate(function(){
@@ -2614,14 +2671,17 @@ function applyProp(k,v,inputEl){
     },{coalesce:co});
   } else if(k.indexOf("st.")===0&&e){
     var key2=k.slice(3);
-    mutate(function(){
+    if(key2==="font"){ensureSlideFont(v);trackFont("recentSlide",v);}
+    mutate(function(dd){
       list.forEach(function(el){
         if(el.type!=="text")return;
         el.style=el.style||defStyle();
         if(key2==="size"||key2==="line")el.style[key2]=numv;
         else el.style[key2]=v===""?null:v;
-        if(key2==="font")ensureSlideFont(v);
       });
+      if(key2==="font")dd.memory.text.font=v;
+      else if(key2==="color")dd.memory.text.color=(v===""?null:v);
+      else if(key2==="size")dd.memory.text.size=numv;
     },{coalesce:co});
   } else if(k.indexOf("an.")===0&&e){
     var key3=k.slice(3);
@@ -2632,27 +2692,32 @@ function applyProp(k,v,inputEl){
       });
     },{coalesce:co});
   } else if(k.indexOf("sl.")===0){
-    mutate(function(){
+    mutate(function(dd){
       if(k==="sl.tr")s.transition.type=v;
       else if(k==="sl.trdur")s.transition.dur=numv;
       else if(k==="sl.hidden")s.hidden=!!v;
-      else if(k==="sl.bgType"){if(v==="inherit")s.bg=null;else s.bg=Object.assign({},s.bg||d.design,{bgType:v});}
-      else{s.bg=s.bg||Object.assign({},d.design);var kk=k.slice(3);s.bg[kk]=kk==="angle"?numv:v;}
+      else if(k==="sl.bgType"){if(v==="inherit")s.bg=null;else s.bg=Object.assign({},s.bg||dd.design,{bgType:v});}
+      else{s.bg=s.bg||Object.assign({},dd.design);var kk=k.slice(3);s.bg[kk]=kk==="angle"?numv:v;}
+      if(k==="sl.bg"||k==="sl.bg2"||k==="sl.angle"||k==="sl.bgType")dd.memory.bg=s.bg?clone(s.bg):null;
     },{coalesce:co});
   } else if(k.indexOf("dk.")===0){
+    if(k==="dk.font"){ensureSlideFont(v);trackFont("recentSlide",v);}
     mutate(function(dd){
       var kk=k.slice(3);
       if(kk==="size")dd.size=v;
       else if(kk==="numbers")dd.design.numbers=!!v;
       else dd.design[kk]=v;
-      if(kk==="font")ensureSlideFont(v);
+      if(kk==="font")dd.memory.text.font=null;
+      if(kk==="text")dd.memory.text.color=null;
+      if(kk==="bg"||kk==="bg2")dd.memory.bg=null;
     },{coalesce:co});
     if(k==="dk.size")fitZoom();
   }
+  if(isSize){syncSize(k,numv,false);return;}
   if(inputEl){
     var sv=$("propsPane").querySelector('[data-v="'+k+'"]');
     if(sv){
-      var unit=(k==="an.delay"||k==="an.dur"||k==="sl.trdur")?"s":(k==="el.rot"||k==="sl.angle")?"°":k==="el.opacity"?"%":(k==="st.size"||k==="el.strokeW"||k==="el.radius"||k==="el.size")?"px":"";
+      var unit=(k==="an.delay"||k==="an.dur"||k==="sl.trdur")?"s":(k==="el.rot"||k==="sl.angle")?"°":k==="el.opacity"?"%":(k==="el.strokeW"||k==="el.radius")?"px":"";
       sv.textContent=v+unit;
     }
   }
@@ -2674,7 +2739,7 @@ function markText(text,q){
 function visibleSlides(){
   var d=deck(),q=S.ui.query.toLowerCase(),out=[];
   var pool=[];
-  if(S.prefs.filter==="all"||S.prefs.filter==="hidden"&&!d){for(var k in S.decks)pool.push(S.decks[k]);}
+  if(S.prefs.filter==="all"||(S.prefs.filter==="hidden"&&!d)){for(var k in S.decks)pool.push(S.decks[k]);}
   else if(d)pool=[d];
   pool.forEach(function(dd){
     dd.slides.forEach(function(s,i){
@@ -3097,7 +3162,9 @@ function buildPresent(){
   PV.pen=$("pvPen");PV.penX=PV.pen.getContext("2d");PV.laser=$("pvLaser");PV.black=$("pvBlack");PV.hint=$("pvHint");
   var d=deck(),sz=slideSize(d);
   PV.fitFn=function(){
-    var z=Math.min(innerWidth/sz.w,innerHeight/sz.h);
+    var vw=(window.visualViewport?visualViewport.width:innerWidth);
+    var vh=(window.visualViewport?visualViewport.height:innerHeight);
+    var z=Math.min(vw/sz.w,vh/sz.h);
     PV.box.style.width=sz.w*z+"px";PV.box.style.height=sz.h*z+"px";
     PV.stg.style.width=sz.w+"px";PV.stg.style.height=sz.h+"px";
     PV.stg.style.transform="scale("+z+")";
@@ -3358,7 +3425,7 @@ async function buildPreview(){
   var d=deck();if(!d)return;
   var list=exportScopeSlides(),pages=$("pePages");
   pages.innerHTML="";peStatus("painting preview…");
-  var sz=slideSize(d),show=list.slice(0,12);
+  var show=list.slice(0,12);
   for(var i=0;i<show.length;i++){
     var div=document.createElement("div");div.className="pe-page";
     var c=await paintSlide(d,show[i],900);
@@ -3473,7 +3540,6 @@ function zipStore(files){
 }
 /* pptx — raster slides */
 var EMU=9525;
-function xe(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c];});}
 async function exportPPTX(d,list){
   peStatus("building PowerPoint…");
   var sz=slideSize(d),CX=sz.w*EMU,CY=sz.h*EMU;
@@ -3543,7 +3609,11 @@ async function ghApi(path,opt){
     throw ghErr(rem==="0"?"GitHub rate limit reached — try again later":"Forbidden — check the key's Contents permission","rate");
   }
   if(res.status===404)throw ghErr("Repository or file not found — check owner/name and access","missing");
-  if(res.status===409)throw ghErr("Repository is empty or conflicted","conflict");
+  if(res.status===409){
+    var m="";try{m=((await res.clone().json()).message)||"";}catch(e){}
+    if(/empty/i.test(m))throw ghErr("Repository is empty","empty");
+    throw ghErr("Repository conflict","conflict");
+  }
   if(!res.ok&&res.status!==422)throw ghErr("GitHub error "+res.status,"http");
   return res;
 }
@@ -3560,9 +3630,48 @@ async function ghPersist(){
   var repos=S.gh.repos.map(function(r){var c=Object.assign({},r);if(!S.prefs.ghRemember)delete c.token;return c;});
   await kvSet("gh",{repos:repos,active:S.gh.active});
 }
+async function ghRepoInfo(r){
+  var res=await ghApi("/repos/"+r.owner+"/"+r.repo,{repo:r});
+  return res.json();
+}
 async function ghHead(r){
   var res=await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/ref/heads/"+r.branch,{repo:r});
   var j=await res.json();return j.object.sha;
+}
+async function ghHeadOrNull(r){
+  try{return await ghHead(r);}
+  catch(e){if(e.kind==="missing"||e.kind==="empty"||e.kind==="conflict")return null;throw e;}
+}
+async function ghCreateRef(r,branch,sha){
+  var res=await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/refs",{method:"POST",body:{ref:"refs/heads/"+branch,sha:sha},repo:r});
+  if(res.status===422){
+    var h=await ghHeadOrNull(Object.assign({},r,{branch:branch}));
+    if(h)return h;
+    throw ghErr("Couldn't create branch "+branch,"http");
+  }
+  return sha;
+}
+async function ghEnsureBranch(r){
+  var h=await ghHeadOrNull(r);
+  if(h)return h;
+  var info=await ghRepoInfo(r);
+  var def=info.default_branch||"main";
+  var dh=await ghHeadOrNull(Object.assign({},r,{branch:def}));
+  if(dh)return await ghCreateRef(r,r.branch,dh);
+  /* truly empty repository — create the first commit through the Contents API,
+     which reliably initializes the default branch (no false conflicts). */
+  var p=ghRoot(r),enc=new TextEncoder();
+  var body={message:"folio: initialize repository",content:b64(enc.encode(JSON.stringify({app:"folio",version:1,initialized:new Date().toISOString(),note:"Created by Folio on first sync. Safe to keep."})))};
+  var res=await ghApi("/repos/"+r.owner+"/"+r.repo+"/contents/"+p+"folio-init.json",{method:"PUT",body:body,repo:r});
+  var nh;
+  if(res.ok){var j=await res.json();nh=j.commit.sha;}
+  else{
+    var again=await ghHeadOrNull(Object.assign({},r,{branch:def}));
+    if(!again)throw ghErr("Couldn't initialize the empty repository (GitHub "+res.status+")","http");
+    nh=again;
+  }
+  if(r.branch!==def)await ghCreateRef(r,r.branch,nh);
+  return nh;
 }
 async function ghTree(r,commitSha){
   var c=await (await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/commits/"+commitSha,{repo:r})).json();
@@ -3580,12 +3689,9 @@ async function ghBlobCreate(r,buf){
 }
 async function ghPull(){
   var r=ghActive();if(!r)throw ghErr("No repository","config");
-  var headSha=null,map={};
-  try{headSha=await ghHead(r);var t=await ghTree(r,headSha);map=t.map;}
-  catch(e){
-    if(e.kind==="missing"||e.kind==="conflict"||e.kind==="http"){S.gh.head=null;S.gh.lastTree={};return{decks:[],empty:true};}
-    throw e;
-  }
+  var headSha=await ghHeadOrNull(r);
+  if(!headSha){S.gh.head=null;S.gh.lastTree={};return{decks:[],empty:true};}
+  var t=await ghTree(r,headSha);var map=t.map;
   S.gh.head=headSha;S.gh.lastTree=map;
   var p=ghRoot(r),decks=[],dec=new TextDecoder();
   var rx=new RegExp("^"+p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"decks/([^/]+)/deck\\.json$");
@@ -3610,10 +3716,10 @@ async function ghPull(){
 function stripLocal(d){var c=clone(d);delete c._media;return c;}
 async function ghPush(force){
   var r=ghActive();if(!r)throw ghErr("No repository","config");
-  var p=ghRoot(r),enc=new TextEncoder(),entries=[],baseTree=null,headSha=null,map={};
-  try{headSha=await ghHead(r);var t=await ghTree(r,headSha);baseTree=t.tree;map=t.map;}
-  catch(e){if(e.kind!=="missing"&&e.kind!=="conflict"&&e.kind!=="http")throw e;}
+  var headSha=await ghEnsureBranch(r);
+  var t=await ghTree(r,headSha);var baseTree=t.tree,map=t.map;
   S.gh.lastTree=map;
+  var p=ghRoot(r),enc=new TextEncoder(),entries=[];
   var decks=[];for(var k in S.decks)decks.push(S.decks[k]);
   for(var i=0;i<decks.length;i++){
     var d=decks[i];
@@ -3629,7 +3735,7 @@ async function ghPush(force){
       S.gh.pushedMedia[mid]=true;
     }
   }
-  var deleted=S.gh.deleted.splice(0);
+  var deleted=S.gh.deleted.slice();
   deleted.forEach(function(id){
     entries.push({path:p+"decks/"+id+"/deck.json",mode:"100644",type:"blob",sha:null});
     var prefix=p+"decks/"+id+"/media/";
@@ -3638,16 +3744,14 @@ async function ghPush(force){
   var prefsOut=clone(S.prefs);delete prefsOut.favs;delete prefsOut.templates;
   entries.push({path:p+"settings.json",mode:"100644",type:"blob",sha:await ghBlobCreate(r,enc.encode(JSON.stringify({prefs:prefsOut,favs:S.prefs.favs,templates:S.prefs.templates})))});
   var uniq={};entries.forEach(function(e){uniq[e.path]=e;});
-  var treeBody={tree:Object.keys(uniq).map(function(k){return uniq[k];})};
-  if(baseTree)treeBody.base_tree=baseTree;
-  var tree=await (await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/trees",{method:"POST",body:treeBody,repo:r})).json();
-  var commit=await (await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/commits",{method:"POST",body:{message:"folio: sync "+decks.length+" deck"+(decks.length===1?"":"s")+" · "+new Date().toISOString(),tree:tree.sha,parents:headSha?[headSha]:[]},repo:r})).json();
-  if(headSha){
-    var refRes=await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/refs/heads/"+r.branch,{method:"PATCH",body:{sha:commit.sha,force:!!force},repo:r});
-    if(refRes.status===422)throw ghErr("The repository changed elsewhere","conflict");
-  } else {
-    await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/refs",{method:"POST",body:{ref:"refs/heads/"+r.branch,sha:commit.sha},repo:r});
+  var tree=await (await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/trees",{method:"POST",body:{tree:Object.keys(uniq).map(function(k){return uniq[k];}),base_tree:baseTree},repo:r})).json();
+  var commit=await (await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/commits",{method:"POST",body:{message:"folio: sync "+decks.length+" deck"+(decks.length===1?"":"s")+" · "+new Date().toISOString(),tree:tree.sha,parents:[headSha]},repo:r})).json();
+  var refRes=await ghApi("/repos/"+r.owner+"/"+r.repo+"/git/refs/heads/"+r.branch,{method:"PATCH",body:{sha:commit.sha,force:!!force},repo:r});
+  if(refRes.status===422){
+    if(force)throw ghErr("GitHub refused the update","conflict");
+    throw ghErr("Head moved — retrying with the fresh head","retry");
   }
+  S.gh.deleted=[];
   S.gh.head=commit.sha;
   return commit.sha;
 }
@@ -3657,7 +3761,7 @@ async function ghConnect(id,silent){
   if(!r)throw ghErr("Unknown repository","config");
   if(!S.gh.token&&r.token)S.gh.token=r.token;
   if(!S.gh.token)throw ghErr("This repository needs its access key again — add it in Settings → GitHub","auth");
-  S.gh.active=id;
+  S.gh.active=id;S.gh.pushedMedia={};S.gh.deleted=[];
   await ghPersist();
   setSync("syncing…");setStatus("dirty","syncing…");
   var remote=await ghPull();
@@ -3681,7 +3785,7 @@ async function ghConnect(id,silent){
     if(first)openDeck(first.id);
   }
   renderAll();
-  if(!silent)toast("Connected to "+r.name,{kind:"ok"});
+  if(!silent)toast("Connected to "+r.name+(remote.empty?" — initializing the empty repository":""),{kind:"ok"});
   if(conflicts||localOnly||remote.empty)queueGh(true);
 }
 async function ghAdd(){
@@ -3719,27 +3823,33 @@ function queueGh(now){
   if(!S.prefs.ghAuto)return;
   ghTimer=setTimeout(ghSync,S.prefs.ghDelay*1000);
 }
+async function ghConflict(){
+  var over=await ask("Repository changed elsewhere","Someone pushed to this repository while you were editing.<div class='ask-sub'>Overwrite with your version, or pull theirs? Local work is kept either way.</div>",{yes:"Overwrite",no:"Pull remote"});
+  try{
+    if(over){await ghPush(true);S.gh.pending=false;setSync("github ✓");setStatus("ok","synced");}
+    else{
+      var remote=await ghPull();
+      remote.decks.forEach(function(rd){S.decks[rd.id]=rd;});
+      S.gh.pending=false;setSync("github ✓");setStatus("ok","synced");renderAll();
+    }
+  }catch(e2){ghFail(e2);}
+}
 async function ghSync(){
   if(S.gh.syncing||!S.gh.linked)return;
   S.gh.syncing=true;setSync("syncing…");setStatus("dirty","syncing…");
   try{
-    await ghPush(false);
+    try{await ghPush(false);}
+    catch(e){
+      if(e.kind==="retry"){await ghPush(false);}
+      else throw e;
+    }
     for(var k in S.decks)await deckPut(S.decks[k]);
     dirtyIds={};
     S.gh.pending=false;
     setSync("github ✓");setStatus("ok","synced");
   }catch(e){
-    if(e.kind==="conflict"){
-      var over=await ask("Repository changed elsewhere","Someone pushed to this repository while you were editing.<div class='ask-sub'>Overwrite with your version, or pull theirs? Local work is kept either way.</div>",{yes:"Overwrite",no:"Pull remote"});
-      try{
-        if(over){await ghPush(true);S.gh.pending=false;setSync("github ✓");setStatus("ok","synced");}
-        else{
-          var remote=await ghPull();
-          remote.decks.forEach(function(rd){S.decks[rd.id]=rd;});
-          S.gh.pending=false;setSync("github ✓");setStatus("ok","synced");renderAll();
-        }
-      }catch(e2){ghFail(e2);}
-    } else ghFail(e);
+    if(e.kind==="retry"||e.kind==="conflict")await ghConflict();
+    else ghFail(e);
   }
   S.gh.syncing=false;
 }
@@ -3755,11 +3865,11 @@ function ghRender(){
   $("ghRepos").innerHTML=S.gh.repos.length?S.gh.repos.map(function(r){
     var isCur=cur&&cur.id===r.id&&S.gh.linked;
     return '<div class="gh-repo'+(isCur?" cur":"")+'" data-rid="'+r.id+'"><div class="gr-top"><b>'+esc(r.name)+"</b>"+(isCur?'<span class="gr-badge">open</span>':"")+'</div><div class="gr-meta">'+esc(r.owner)+"/"+esc(r.repo)+" · "+esc(r.branch)+(r.root?" · folder "+esc(r.root):" · whole repository")+(r.private?" · private":"")+'</div><div class="gr-btns">'+(isCur?"":'<button class="mini" type="button" data-act="open">Open</button>')+'<button class="mini" type="button" data-act="rename">Rename</button><button class="mini danger" type="button" data-act="remove">Remove</button></div></div>';
-  }).join(""):'<div class="gh-empty">No repositories yet. Decks live on this device until you link one — add it below.</div>';
+  }).join(""):'<div class="gh-empty">No repositories yet. Decks live on this device until you link one — add it below. A brand-new empty repository works.</div>';
   $("ghAddTitle").hidden=S.gh.repos.length>=3;
   $("ghDisconnect").hidden=!S.gh.linked;
   $("ghNow").hidden=!S.gh.linked;
-  $("setStats").textContent=S.gh.linked&&cur?"folio v1.0 · decks stored in "+cur.owner+"/"+cur.repo:"folio v1.0 · decks stored on this device";
+  $("setStats").textContent=S.gh.linked&&cur?"folio v1.2 · decks stored in "+cur.owner+"/"+cur.repo:"folio v1.2 · decks stored on this device";
 }
 
 /* ================= settings / shapes / info ================= */
@@ -3809,22 +3919,16 @@ function buildThemeGrid(){
     prefsChanged();refreshCanvas();
   });
 }
-function buildFontRows(){
+function renderFontRows(){
   var sys=FONTS.filter(function(f){return !f[3];}),web=FONTS.filter(function(f){return f[3];});
+  var rec=(S.prefs.recentConsole||[]).filter(function(id){return FONTS.some(function(f){return f[0]===id;});});
   function row(f){
     return '<button class="font-row'+(f[0]===S.prefs.font?" active":"")+'" type="button" data-font-id="'+f[0]+'" data-sfx><span class="fname">'+esc(f[1])+(f[3]?'<span class="web-badge">web</span>':"")+'</span><span class="fsample" style="font-family:'+f[2].replace(/"/g,"'")+'">AaBb 0O1lI {}</span><span class="tcheck">'+IC.check+"</span></button>";
   }
-  $("fontRows").innerHTML='<div class="pop-title">SYSTEM · '+sys.length+"</div>"+sys.map(row).join("")+'<div class="pop-title">WEB · '+web.length+"</div>"+web.map(row).join("");
-  on($("fontRows"),"click",function(e){
-    var b=e.target.closest("[data-font-id]");if(!b)return;
-    var f=fontById(b.getAttribute("data-font-id"),FONTS);
-    if(f[3])loadGFont(f[3]);
-    S.prefs.font=f[0];
-    var rows=document.querySelectorAll(".font-row");
-    for(var i=0;i<rows.length;i++)rows[i].classList.toggle("active",rows[i]===b);
-    prefsChanged();
-  });
-  var cur=fontById(S.prefs.font,FONTS);if(cur[3])loadGFont(cur[3]);
+  var h="";
+  if(rec.length)h+='<div class="pop-title">RECENTLY USED · '+rec.length+"</div>"+rec.map(function(id){return row(fontById(id,FONTS));}).join("");
+  h+='<div class="pop-title">SYSTEM · '+sys.length+"</div>"+sys.map(row).join("")+'<div class="pop-title">WEB · '+web.length+"</div>"+web.map(row).join("");
+  $("fontRows").innerHTML=h;
 }
 function shapeCell(id){
   var sh=shapeById(id),onv=S.prefs.favs.indexOf(id)>=0,stroke=sh[4]===1;
@@ -3846,8 +3950,10 @@ function infoPop(anchor){
   pop.innerHTML='<div class="pop-title">HOW FOLIO WORKS</div><dl>'+
   "<dt>Decks & slides</dt><dd>The sidebar lists decks; open one to see its slides. <code>⋮⋮</code> drags reorder them. The ⋯ menu hides, moves, sections and layouts.</dd>"+
   "<dt>Objects</dt><dd>Text, Photo, Shape, Table, Chart, Media and Draw live in the bar. Drag to move, handles resize, the dot rotates. Double-tap text or a table cell to type. Props tunes everything live.</dd>"+
+  "<dt>Style memory</dt><dd>The font and text colour you last set — and any slide background override — carry over to the next slide you add in that deck. Changing the deck master clears the memory.</dd>"+
+  "<dt>Fonts & sizes</dt><dd>Font pickers keep your last four fonts at the top, in order. Size can be typed, stepped by one with − / +, or dragged on the slider.</dd>"+
   "<dt>Presenting</dt><dd><code>→</code> / tap / swipe advances · <code>B</code> blanks · <code>L</code> laser · <code>P</code> pen · <code>G</code> jump · the notes button opens a synced presenter window with notes and a timer.</dd>"+
-  "<dt>Saving</dt><dd>Every change autosaves to this device (IndexedDB). Link a private GitHub repository in Settings to batch commits there. Download a <code>.folio.json</code> any time — browser storage can be cleared.</dd>"+
+  "<dt>Saving</dt><dd>Every change autosaves to this device (IndexedDB). Link a private GitHub repository in Settings to batch commits there — a brand-new empty repository is initialized automatically. Download a <code>.folio.json</code> any time.</dd>"+
   "<dt>Your key</dt><dd>A fine-grained token limited to one repository, Contents read/write. Kept in memory unless you opt in to remembering it; sent only to api.github.com; never written to the repo, exports or logs.</dd>"+
   "<dt>Keys</dt><dd><code>⌘K</code> search · <code>⌘E</code> present · <code>⌘S</code> save · <code>⌘⇧P</code> export · <code>⌘⇧F</code> focus · <code>⌘Z</code> undo · <code>⌘D</code> duplicate · <code>⌘G</code> group · <code>[ ]</code> layer · arrows nudge.</dd></dl>";
 }
@@ -3941,14 +4047,14 @@ function seedDecks(){
   b.slides=[s1,s2,s3,s4,s5,s6,s7];
   b.slides.forEach(function(s,i){if(i>0&&i<6)s.section="The works";});
   var q=newDeck("Folio · Quick start","blank");
-  q.design.bg="#0b0e17";q.design.bg2="#151a26";q.design.accent="#82aaff";q.design.text="#d7dce8";q.design.footer="folio v1.0";
+  q.design.bg="#0b0e17";q.design.bg2="#151a26";q.design.accent="#82aaff";q.design.text="#d7dce8";q.design.footer="folio v1.2";
   var q1=newSlide("title",q);
   q1.elements[0].text="Welcome to Folio";
   q1.elements[1].text="A slideshow console — slides, themes, presenting, GitHub sync.";
-  q1.notes="Everything autosaves to this device. Link a private GitHub repository in Settings → GitHub to sync in batches.";
+  q1.notes="Everything autosaves to this device. Link a private GitHub repository in Settings → GitHub to sync in batches — an empty repository is fine.";
   var q2=newSlide("content",q);
   q2.elements[0].text="Make a slide";
-  q2.elements[1].text="Tap Text, Shape, Photo or Chart in the bar\nDrag to move · handles resize · the dot rotates\nDouble-tap text to type · Props tunes everything live\nDrag ⋮⋮ in the sidebar to reorder slides";
+  q2.elements[1].text="Tap Text, Shape, Photo or Chart in the bar\nDrag to move · handles resize · the dot rotates\nDouble-tap text to type · Props tunes everything live\nNew slides remember your last font and colours";
   q2.elements[1].style.size=26;q2.elements[1].style.line=1.6;
   var q3=newSlide("content",q);
   q3.elements[0].text="Present it";
@@ -4037,6 +4143,24 @@ async function saveNow(){
   else{setStatus("ok","saved · device");sfx("ok");toast("Saved on this device",{kind:"ok",ms:1800});}
 }
 
+/* ================= viewport fit (iPad Air M1 11″: 1180×820 / 820×1180) ================= */
+function syncVV(){
+  var vv=window.visualViewport;
+  if(vv){document.documentElement.style.setProperty("--vvh",vv.height+"px");}
+  if(S.ui.fit&&!S.ui.presenting)fitZoom();
+  if(S.ui.presenting&&PV.fitFn)PV.fitFn();
+}
+function initViewport(){
+  if(window.visualViewport){
+    visualViewport.addEventListener("resize",syncVV);
+    visualViewport.addEventListener("scroll",syncVV);
+    syncVV();
+  }
+  addEventListener("orientationchange",function(){
+    setTimeout(function(){syncVV();layoutSeg();if(S.ui.fit&&!S.ui.presenting)fitZoom();if(S.ui.presenting&&PV.fitFn)PV.fitFn();},140);
+  });
+}
+
 /* ================= wiring ================= */
 function initUI(){
   var iconMap={sbClose:"x",searchIco:"search",btnNewFolder:"folderPlus",btnNew:"plus",crumbBack:"chevL",selCancel:"x",selDelIco:"trash",selToggle:"checkSq",btnBackup:"dl",btnImport:"ul",btnMenu:"menu",btnFocus:"expand",btnPdf:"pdf",btnInfo:"info",btnSettings:"gear",btnMore:"dots",fbImgIco:"image",fbLinkIco:"link",fbTextIco:"text",fbShapeIco:"shape",fbDrawIco:"draw",fbTableIco:"table",fbChartIco:"stats",fbMediaIco:"video",fbUndoIco:"undo",fbRedoIco:"redo",fbPropsIco:"sliders",iconSearchIco:"search",emptyPlus:"plus",peClose:"x",peExportIco:"dl",ghNowIco:"ul",ghDisconnectIco:"x",setUploadIco:"ul",setExportIco:"dl",setPdfIco:"pdf",setResetIco:"undo",focusExit:"shrink"};
@@ -4109,10 +4233,22 @@ function initUI(){
     applyProp(k,e.target.type==="checkbox"?e.target.checked:e.target.value,e.target);
   });
   on($("propsPane"),"change",function(e){
-    var k=e.target.getAttribute("data-k");
-    if(k&&e.target.tagName==="SELECT")applyProp(k,e.target.value,e.target);
+    var k=e.target.getAttribute("data-k");if(!k)return;
+    if(e.target.type==="number"&&(k==="st.size"||k==="el.size")){
+      var v=parseFloat(e.target.value);
+      if(isNaN(v))v=modelSize(k);
+      v=clamp(v,6,k==="st.size"?400:120);
+      applyProp(k,v,null);syncSize(k,v,true);return;
+    }
+    if(e.target.tagName==="SELECT")applyProp(k,e.target.value,e.target);
   });
   on($("propsPane"),"click",function(e){
+    var st=e.target.closest("[data-step]");
+    if(st){
+      var parts=st.getAttribute("data-step").split("|"),k=parts[0],dstep=+parts[1];
+      var nv=clamp(modelSize(k)+dstep,6,k==="st.size"?400:120);
+      applyProp(k,nv,null);syncSize(k,nv,true);sfx("tap");return;
+    }
     var a=e.target.closest("[data-auto]");
     if(a){applyProp(a.getAttribute("data-auto"),null);renderProps(true);return;}
     var b=e.target.closest("[data-cmd]");
@@ -4174,13 +4310,20 @@ function initUI(){
   addEventListener("pointerup",onWinUp);
   addEventListener("pointercancel",onWinUp);
   addEventListener("resize",debounce(function(){if(S.ui.fit&&!S.ui.presenting)fitZoom();layoutSeg();},120));
-  // settings tabs
   var stabs=document.querySelectorAll(".set-tab");
   for(var j=0;j<stabs.length;j++)(function(b){
     on(b,"click",function(){setTab(b.getAttribute("data-stab"));sfx("tap");});
   })(stabs[j]);
-  buildThemeGrid();buildFontRows();buildShapesPane();
-  // editor settings binds
+  buildThemeGrid();renderFontRows();buildShapesPane();
+  on($("fontRows"),"click",function(e){
+    var b=e.target.closest("[data-font-id]");if(!b)return;
+    var f=fontById(b.getAttribute("data-font-id"),FONTS);
+    if(f[3])loadGFont(f[3]);
+    trackFont("recentConsole",f[0]);
+    S.prefs.font=f[0];
+    renderFontRows();
+    prefsChanged();
+  });
   function bind(elId,key,fmtFn){
     var el=$(elId);
     if(el.type==="checkbox")el.checked=S.prefs[key];else el.value=S.prefs[key];
@@ -4207,7 +4350,6 @@ function initUI(){
   on($("setSnd"),"change",soundIcon);
   $("setSpell").value=S.prefs.spell;
   on($("setSpell"),"change",function(){S.prefs.spell=$("setSpell").value;prefsChanged();});
-  // shapes pane
   on($("iconsPane"),"click",function(e){
     var gh=e.target.closest(".ip-gh");
     if(gh){
@@ -4233,7 +4375,6 @@ function initUI(){
     $("iconGroups").hidden=true;res.hidden=false;$("iconNone").hidden=hits.length>0;
     res.innerHTML=hits.length?'<section class="ip-group"><h3>Matches<span class="ip-n">'+hits.length+'</span></h3><div class="ip-grid">'+hits.map(function(s){return shapeCell(s[0]);}).join("")+"</div></section>":"";
   },140));
-  // github tab
   $("ghAuto").checked=S.prefs.ghAuto;
   $("ghDelay").value=S.prefs.ghDelay;$("ghDelayVal").textContent=S.prefs.ghDelay+"s";
   $("ghRemember").checked=S.prefs.ghRemember;
@@ -4263,20 +4404,18 @@ function initUI(){
       }
     }
   });
-  // library tab
   on($("setUpload"),"click",function(){closePops();$("fileInput").click();});
   on($("setExport"),"click",function(){closePops();doBackup();});
   on($("setExportPDF"),"click",function(){closePops();openExport();});
   on($("setReset"),"click",async function(){
     if(await ask("Reset preferences?","Themes, fonts, snapping and sound go back to defaults. Decks are not touched.",{yes:"Reset",danger:true})){
-      var keepFavs=S.prefs.favs,keepTpl=S.prefs.templates,keepGh={ghAuto:S.prefs.ghAuto,ghDelay:S.prefs.ghDelay,ghRemember:S.prefs.ghRemember};
-      S.prefs={theme:"midnight",font:"sf",fs:15,rulers:true,snap:true,guides:true,grid:false,thumb:100,margin:12,crt:true,snd:true,type:false,mix:true,spell:"",filter:"deck",sort:"manual",favs:keepFavs,templates:keepTpl,ghAuto:keepGh.ghAuto,ghDelay:keepGh.ghDelay,ghRemember:keepGh.ghRemember};
+      var keepFavs=S.prefs.favs,keepTpl=S.prefs.templates,keepRecS=S.prefs.recentSlide,keepRecC=S.prefs.recentConsole,keepGh={ghAuto:S.prefs.ghAuto,ghDelay:S.prefs.ghDelay,ghRemember:S.prefs.ghRemember};
+      S.prefs={theme:"midnight",font:"sf",fs:15,rulers:true,snap:true,guides:true,grid:false,thumb:100,margin:12,crt:true,snd:true,type:false,mix:true,spell:"",filter:"deck",sort:"manual",favs:keepFavs,templates:keepTpl,recentSlide:keepRecS,recentConsole:keepRecC,ghAuto:keepGh.ghAuto,ghDelay:keepGh.ghDelay,ghRemember:keepGh.ghRemember};
       await kvSet("prefs",S.prefs);
       closePops();toast("Preferences reset — reloading",{kind:"ok"});
       setTimeout(function(){location.reload();},600);
     }
   });
-  // export overlay
   on($("peClose"),"click",closeExport);
   on($("peExport"),"click",runExport);
   var petBtns=document.querySelectorAll(".pe-tabs button");
@@ -4298,7 +4437,6 @@ function initUI(){
     var k=e.target.getAttribute("data-k");
     if(k&&e.target.tagName==="SELECT"){EXP[k]=e.target.value;schedulePreview();}
   });
-  // focus exit + auto-hide
   var focusT=null;
   on($("focusExit"),"click",function(){
     if(S.ui.presenting)exitPresent();else toggleFocus(false);
@@ -4309,15 +4447,12 @@ function initUI(){
     clearTimeout(focusT);
     focusT=setTimeout(function(){$("focusExit").classList.remove("show");},2400);
   });
-  // sound unlock + data-sfx
   on(document,"pointerdown",function(e){
     actx();
     if(e.target.closest&&e.target.closest("[data-sfx]"))sfx("tap");
   },true);
-  // clock
   function clock(){var d=new Date();$("stClock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
   clock();setInterval(clock,10000);
-  // online/offline
   addEventListener("online",function(){if(S.gh.pending)ghSync();});
   addEventListener("offline",function(){if(S.gh.linked){setSync("offline");setStatus("dirty","offline — queued");}});
   addEventListener("beforeunload",function(e){
@@ -4331,6 +4466,8 @@ async function boot(){
   await idbOpen();
   var savedPrefs=await kvGet("prefs");
   if(savedPrefs)for(var k in savedPrefs)if(k in S.prefs)S.prefs[k]=savedPrefs[k];
+  if(!Array.isArray(S.prefs.recentSlide))S.prefs.recentSlide=[];
+  if(!Array.isArray(S.prefs.recentConsole))S.prefs.recentConsole=[];
   var savedGh=await kvGet("gh");
   if(savedGh){
     S.gh.repos=savedGh.repos||[];S.gh.active=savedGh.active||null;
@@ -4344,14 +4481,14 @@ async function boot(){
     var seeds=seedDecks();
     for(var i=0;i<seeds.length;i++){S.decks[seeds[i].id]=seeds[i];await deckPut(seeds[i]);}
   }
-  buildEditorShell();buildSorter();initUI();initKeys();
+  buildEditorShell();buildSorter();initUI();initKeys();initViewport();
   applyPrefs();
   var first=null;
   for(var k2 in S.decks)if(!first||S.decks[k2].edited>first.edited)first=S.decks[k2];
   if(first)openDeck(first.id);else renderAll();
-  if(innerWidth>=900)$("app").classList.remove("sb-closed");
+  if(innerWidth>=1280)$("app").classList.remove("sb-closed");
+  requestAnimationFrame(function(){syncVV();if(S.ui.fit)fitZoom();layoutSeg();});
   setStatus("ok","saved · device");setSync("device");
-  // apple touch icon (real PNG for the iPad home screen)
   try{
     var c=document.createElement("canvas");c.width=180;c.height=180;
     var x=c.getContext("2d");
@@ -4364,15 +4501,12 @@ async function boot(){
     x.strokeStyle="#242b3d";x.lineWidth=4;x.strokeRect(2,2,176,176);
     $("appleIcon").href=c.toDataURL("image/png");
   }catch(e){}
-  // service worker
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   }
-  // remove boot overlay
   var bl=$("bootLoad");
   bl.style.transition="opacity .25s";bl.style.opacity="0";
-  setTimeout(function(){if(bl.parentNode)bl.parentNode.removeChild(bl);},280);
-  // silent GitHub reconnect (never blocks the app)
+  setTimeout(function(){if(bl.parentNode)bl.parentNode.removeChild(bl);requestAnimationFrame(function(){if(S.ui.fit)fitZoom();});},280);
   if(S.gh.active&&S.gh.token){
     ghConnect(S.gh.active,true).catch(function(e){
       setSync("key needed");

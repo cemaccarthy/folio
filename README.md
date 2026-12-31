@@ -1,22 +1,29 @@
-# Folio v1.0
+# Folio v1.2
 
 A slideshow console for the browser — one self-contained `index.html`, no build step, no module loading. Hosted free on GitHub Pages and installed on an iPad home screen. Works with mouse, keyboard, touch and Apple Pencil, and even opened directly from `file://`.
+
+## What's new in 1.2
+- **Exact fit on iPad Air M1 11-inch** (1180×820 landscape, 820×1180 portrait). The app tracks the visual viewport (including the on-screen keyboard), refits the canvas on resize/orientation via ResizeObserver, respects safe areas, and starts with the sidebar closed below 1280px so the canvas gets the full width. No page scroll, no letterboxing.
+- **Empty-repository fix.** Linking a brand-new empty repository no longer reports “Repository changed elsewhere.” Folio now initializes a truly empty repo through the Contents API (one `folio-init.json` commit on the default branch), creates your chosen branch if needed, and if the branch head moves mid-sync it silently retries once with the fresh head — the conflict dialog only appears for a genuine concurrent push.
+- **Style memory.** The font and text colour you last set on a slide — and any slide background override — carry over to the next slide you add in that deck. Changing the deck master clears the corresponding memory.
+- **Recently used fonts.** Slide font pickers (per-object and master) show your last 4 fonts at the top in order, repeated from the full list; the console typeface picker gets a “Recently used” section too.
+- **Font size your way.** Type an exact size, step by one with − / +, or drag the slider — all synced live (text 6–400px, tables 6–120px).
 
 ## Host it
 1. Push these files with `index.html` at the repository root.
 2. Settings → Pages → deploy from the `main` branch.
 3. Open `https://<user>.github.io/<repo>/` in Safari on iPad → Share → **Add to Home Screen**.
 
-If a previous version is stuck on "Loading folio…", the new service worker (`folio-v2`) replaces the old cache on the next visit. If it persists, delete the home-screen icon and re-add it, or clear the site's data in Safari settings.
+The new service worker (`folio-v1.2.0`) purges older caches on the next visit. If an old install is stuck, delete the home-screen icon and re-add it.
 
 ## First run
 Folio opens immediately with two seeded decks (a Brahms late-chamber-music deck and a Quick start). Everything autosaves to IndexedDB on the device. GitHub sync is optional and lives in **Settings → GitHub** — the app is never blocked by it.
 
 ## GitHub sync (optional)
-- Create a **private** repository for your decks (e.g. `my-decks`), separate from the public app repository.
+- Create a **private** repository for your decks (e.g. `my-decks`), separate from the public app repository. Empty is fine.
 - Create a **fine-grained token** limited to that one repository with **Contents: Read and write** and an expiry date.
 - Paste it in Settings → GitHub. Data lives at `decks/<deck-id>/deck.json`, `decks/<deck-id>/media/`, `settings.json`.
-- Saves batch into one Git Data API commit after a pause; SHA conflicts prompt before overwriting; offline edits queue.
+- Saves batch into one Git Data API commit after a pause; a moved head is retried once before any conflict prompt; offline edits queue.
 - The key is kept in memory by default ("Remember on this device" is opt-in — project sites under one `username.github.io` share storage). It is sent only to `api.github.com`, never written to the repo, deck files, exports, URLs or logs. Disconnect clears it; revoke it on GitHub any time.
 - Download `.folio.json` decks and full backups from the sidebar footer — browser storage can be cleared.
 
@@ -26,4 +33,4 @@ Slides (add/duplicate/delete/hide/reorder/sections/sorter/layouts/master), text 
 ## Keys
 ⌘K search · ⌘E edit⇄present · ⌘S save · ⌘⇧P export · ⌘⇧F focus · ⌘Z/⌘⇧Z undo/redo · ⌘D duplicate · ⌘C/X/V · ⌘A select all · ⌘G group · ⌘B/I/U format · [ ] layer · arrows nudge (⇧ ×10) · in Present: → ← space, B blank, L laser, P pen, E erase, G jump, T timer, Esc exit.
 
-PPTX import is intentionally out of scope for v1.0. Accounts, real-time collaboration and sharing permissions need a server and are not part of a static Pages app.
+PPTX import is intentionally out of scope for v1.x. Accounts, real-time collaboration and sharing permissions need a server and are not part of a static Pages app.
