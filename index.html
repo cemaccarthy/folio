@@ -736,7 +736,7 @@ setTimeout(function(){
 <div id="app" data-mode="edit" class="sb-closed no-deck">
   <aside id="sidebar" aria-label="Slides and decks">
     <div class="sb-top">
-      <div class="brand"><span class="pr">❯</span>folio<span class="cursor">▍</span><span class="ver">v1.5</span></div>
+      <div class="brand"><span class="pr">❯</span>folio<span class="cursor">▍</span><span class="ver">v1.5.1</span></div>
       <button id="sbClose" class="ib" aria-label="Close sidebar"></button>
     </div>
     <div class="sb-tools">
@@ -927,7 +927,7 @@ setTimeout(function(){
     <button class="menu-row" id="setExportPDF" type="button"><span id="setPdfIco"></span><span class="mlab">Export deck as PDF / PNG / PPTX…</span></button>
     <div class="pop-div"></div>
     <button class="menu-row" id="setReset" type="button"><span id="setResetIco"></span><span class="mlab">Reset preferences</span></button>
-    <div class="pop-foot" id="setStats">folio v1.5 · decks stored on this device</div>
+    <div class="pop-foot" id="setStats">folio v1.5.1 · decks stored on this device</div>
   </div>
 </div>
 
@@ -1299,7 +1299,7 @@ var SLIDE_FONTS=[
 ["x_novamono","Nova Mono",'"Nova Mono",'+MONO_TAIL,"Nova Mono"],
 ["x_xanhmono","Xanh Mono",'"Xanh Mono",'+MONO_TAIL,"Xanh Mono"]
 ];
-/* v1.5 extra Google fonts. An id of "g_Family Name" works for any family, so decks stay portable. */
+/* v1.5.1 extra Google fonts. An id of "g_Family Name" works for any family, so decks stay portable. */
 var EXTRA_FONTS=[["Merriweather","SERIF"],["Lora","SERIF"],["PT Serif","SERIF"],["Noto Serif","SERIF"],["Source Serif 4","SERIF"],["Libre Baskerville","SERIF"],["EB Garamond","SERIF"],["Crimson Text","SERIF"],["Crimson Pro","SERIF"],["Cormorant Garamond","SERIF"],["Bitter","SERIF"],["Arvo","SERIF"],["Domine","SERIF"],["Vollkorn","SERIF"],["Cardo","SERIF"],["Spectral","SERIF"],["Frank Ruhl Libre","SERIF"],["Zilla Slab","SERIF"],["Roboto Slab","SERIF"],["Josefin Slab","SERIF"],["DM Serif Display","SERIF"],["Abril Fatface","SERIF"],["Cinzel","SERIF"],["Marcellus","SERIF"],["Prata","SERIF"],["Old Standard TT","SERIF"],["Gelasio","SERIF"],["Newsreader","SERIF"],["Literata","SERIF"],["Fraunces","SERIF"],["Alegreya","SERIF"],["Rokkitt","SERIF"],["Sorts Mill Goudy","SERIF"],["Libre Caslon Text","SERIF"],["Yeseva One","SERIF"],["Bodoni Moda","SERIF"],["Petrona","SERIF"],["Brygada 1918","SERIF"],["Besley","SERIF"],["Young Serif","SERIF"],["Instrument Serif","SERIF"],["Gloock","SERIF"],["Roboto","SANS"],["Open Sans","SANS"],["Montserrat","SANS"],["Poppins","SANS"],["Raleway","SANS"],["Nunito","SANS"],["Oswald","SANS"],["Ubuntu","SANS"],["Rubik","SANS"],["Work Sans","SANS"],["Quicksand","SANS"],["Barlow","SANS"],["Mulish","SANS"],["Karla","SANS"],["Manrope","SANS"],["DM Sans","SANS"],["Josefin Sans","SANS"],["Cabin","SANS"],["Fira Sans","SANS"],["Noto Sans","SANS"],["Source Sans 3","SANS"],["PT Sans","SANS"],["Kanit","SANS"],["Heebo","SANS"],["Libre Franklin","SANS"],["Archivo","SANS"],["Outfit","SANS"],["Plus Jakarta Sans","SANS"],["Space Grotesk","SANS"],["Lexend","SANS"],["Figtree","SANS"],["Sora","SANS"],["Urbanist","SANS"],["Jost","SANS"],["Exo 2","SANS"],["Titillium Web","SANS"],["Hind","SANS"],["Assistant","SANS"],["Overpass","SANS"],["Red Hat Display","SANS"],["Bebas Neue","SANS"],["Anton","SANS"],["Comfortaa","SANS"],["Varela Round","SANS"],["Dosis","SANS"],["Maven Pro","SANS"],["Questrial","SANS"],["Tenor Sans","SANS"],["Syne","SANS"],["Epilogue","SANS"],["Onest","SANS"],["Geologica","SANS"],["Schibsted Grotesk","SANS"],["Instrument Sans","SANS"],["Lobster","SANS"],["Pacifico","SANS"],["Dancing Script","SANS"],["Caveat","SANS"],["Satisfy","SANS"],["Great Vibes","SANS"],["Shadows Into Light","SANS"],["Indie Flower","SANS"],["Permanent Marker","SANS"],["Amatic SC","SANS"],["Righteous","SANS"],["Bangers","SANS"],["Fredoka","SANS"],["Patrick Hand","SANS"],["Kalam","SANS"],["Sacramento","SANS"],["Press Start 2P","SANS"],["Orbitron","SANS"],["Monoton","SANS"],["Bungee","SANS"],["Fira Code","MONO"],["JetBrains Mono","MONO"],["Source Code Pro","MONO"],["IBM Plex Mono","MONO"],["Space Mono","MONO"],["Roboto Mono","MONO"],["Inconsolata","MONO"],["Ubuntu Mono","MONO"],["DM Mono","MONO"],["Red Hat Mono","MONO"],["Noto Sans Mono","MONO"],["Overpass Mono","MONO"],["PT Mono","MONO"],["Cousine","MONO"],["Anonymous Pro","MONO"],["Oxygen Mono","MONO"],["Share Tech Mono","MONO"],["VT323","MONO"],["Courier Prime","MONO"],["Cutive Mono","MONO"],["Martian Mono","MONO"],["Azeret Mono","MONO"],["Spline Sans Mono","MONO"],["Fragment Mono","MONO"],["Chivo Mono","MONO"],["Syne Mono","MONO"],["Silkscreen","MONO"],["Geist Mono","MONO"]];
 function gFont(name,tail){return["g_"+name,name,'"'+name+'",'+({SERIF:SERIF_TAIL,SANS:SANS_TAIL,MONO:MONO_TAIL}[tail||"SANS"]),name];}
 EXTRA_FONTS.forEach(function(f){[SLIDE_FONTS,FONTS].forEach(function(list){if(!list.some(function(x){return x[1]===f[0];}))list.push(gFont(f[0],f[1]));});});
@@ -4694,6 +4694,7 @@ function enterPresent(){
   sfx("whoosh");
 }
 function exitPresent(){
+  if($("przOverlay"))$("przOverlay").remove();
   S.ui.presenting=false;
   clearInterval(PV.tick);PV.tick=null;
   if(PV.fitFn)removeEventListener("resize",PV.fitFn);
@@ -4878,6 +4879,16 @@ function pvTick(){
 }
 function pvResetTimer(){PV.started=Date.now();pvTick();pvSync();}
 function openPresenter(){
+  /* iPad / home-screen app: a second window has no way back, so show the notes view on top instead */
+  if(navigator.standalone||navigator.maxTouchPoints>1||matchMedia("(display-mode: standalone)").matches){
+    if($("przOverlay"))return;
+    var o=document.createElement("div");o.id="przOverlay";
+    o.style.cssText="position:fixed;inset:0;z-index:300;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);";
+    var f=document.createElement("iframe");f.title="Presenter notes";f.src=location.pathname+"?presenter=1";f.style.cssText="width:100%;height:100%;border:0;";
+    f.onload=function(){pvSync();setTimeout(pvSync,600);};
+    o.appendChild(f);(document.fullscreenElement||document.body).appendChild(o);
+    return;
+  }
   var w=window.open(location.pathname+"?presenter=1","folioPresenter","width=980,height=680");
   if(!w){toast("Allow pop-ups to open the presenter window",{kind:"danger"});return;}
   setTimeout(pvSync,600);setTimeout(pvSync,1600);
@@ -4909,6 +4920,15 @@ function bootPresenter(){
   '<div class="prz-side"><span class="prz-lab">NEXT</span><img id="przNext" alt="Next slide"><span class="prz-lab">NOTES</span><div id="przNotes">Waiting for the presentation… start Present in the main window, then tap the notes button.</div></div></div>'+
   '<div class="prz-ctl"><button class="primary" id="przPrev">'+IC.prev+' Previous</button><span id="przCount">– / –</span><button class="primary" id="przNextBtn">Next '+IC.next+'</button><button class="ib" id="przBlack" aria-label="Black screen">'+IC.black+'</button><button class="ib" id="przReset" aria-label="Reset timer">'+IC.timer+"</button></div>";
   document.body.appendChild(sec);
+  var back=document.createElement("button");back.type="button";back.className="mini";back.id="przBack";back.textContent="‹ Back";
+  back.style.cssText="font-size:15px;padding:10px 16px;margin-right:12px;";
+  sec.querySelector(".prz-top").prepend(back);
+  function goBack(){
+    if(window.parent!==window){var o=window.parent.document.getElementById("przOverlay");if(o)o.remove();return;}
+    window.close();setTimeout(function(){location.replace(location.pathname);},300);
+  }
+  back.onclick=goBack;
+  addEventListener("keydown",function(e){if(e.key==="Escape")goBack();});
   function send(c){var ch=chan();if(ch)ch.postMessage({t:"cmd",cmd:c});}
   on($("przPrev"),"click",function(){send("prev");});
   on($("przNextBtn"),"click",function(){send("next");});
@@ -5428,7 +5448,7 @@ function ghRender(){
   $("ghAddTitle").hidden=S.gh.repos.length>=3;
   $("ghDisconnect").hidden=!S.gh.linked;
   $("ghNow").hidden=!S.gh.linked;
-  $("setStats").textContent=S.gh.linked&&cur?"folio v1.5 · decks stored in "+cur.owner+"/"+cur.repo:"folio v1.5 · decks stored on this device";
+  $("setStats").textContent=S.gh.linked&&cur?"folio v1.5.1 · decks stored in "+cur.owner+"/"+cur.repo:"folio v1.5.1 · decks stored on this device";
 }
 
 /* ================= settings / shapes / info ================= */
@@ -5627,7 +5647,7 @@ function seedDecks(){
   b.slides=[s1,s2,s3,s4,s5,s6,s7];
   b.slides.forEach(function(s,i){if(i>0&&i<6)s.section="The works";});
   var q=newDeck("Folio · Quick start","blank");
-  q.design.bg="#0b0e17";q.design.bg2="#151a26";q.design.accent="#82aaff";q.design.text="#d7dce8";q.design.footer="folio v1.5";
+  q.design.bg="#0b0e17";q.design.bg2="#151a26";q.design.accent="#82aaff";q.design.text="#d7dce8";q.design.footer="folio v1.5.1";
   var q1=newSlide("title",q);
   q1.elements[0].text="Welcome to Folio";
   q1.elements[1].text="A slideshow console — slides, themes, presenting, GitHub sync.";

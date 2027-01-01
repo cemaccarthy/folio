@@ -1,4 +1,7 @@
-# Folio v1.5
+# Folio v1.5.1
+
+## What's new in 1.5.1
+- The presenter notes view has a Back button. On iPad it opens over the slideshow.
 
 ## What's new in 1.5
 - More transitions, entrance and emphasis animations.
@@ -35,7 +38,7 @@ A slideshow console for the browser — one self-contained `index.html`, no buil
 2. Settings → Pages → deploy from the `main` branch.
 3. Open `https://<user>.github.io/<repo>/` in Safari on iPad → Share → **Add to Home Screen**.
 
-The new service worker (`folio-v1.5.0`) purges older caches on the next visit. If an old install is stuck, delete the home-screen icon and re-add it.
+The new service worker (`folio-v1.5.1`) purges older caches on the next visit. If an old install is stuck, delete the home-screen icon and re-add it.
 
 ## First run
 Folio opens immediately with two seeded decks (a Brahms late-chamber-music deck and a Quick start). Everything autosaves to IndexedDB on the device. GitHub sync is optional and lives in **Settings → GitHub** — the app is never blocked by it.
