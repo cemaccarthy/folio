@@ -1,4 +1,4 @@
-const V = "folio-v1.4.0";
+const V = "folio-v1.5.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

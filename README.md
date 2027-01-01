@@ -1,4 +1,11 @@
-# Folio v1.4
+# Folio v1.5
+
+## What's new in 1.5
+- More transitions, entrance and emphasis animations.
+- 144 more font names, a picker with previews, and any Google Font by name.
+- A separate Icons button and 500 more icons (Phosphor Icons, MIT).
+- Only text being edited can be selected.
+- Faster thumbnails and safer saving on iPad.
 
 A slideshow console for the browser — one self-contained `index.html`, no build step, no module loading. Hosted free on GitHub Pages and installed on an iPad home screen. Works with mouse, keyboard, touch and Apple Pencil, and even opened directly from `file://`.
 
@@ -28,7 +35,7 @@ A slideshow console for the browser — one self-contained `index.html`, no buil
 2. Settings → Pages → deploy from the `main` branch.
 3. Open `https://<user>.github.io/<repo>/` in Safari on iPad → Share → **Add to Home Screen**.
 
-The new service worker (`folio-v1.4.0`) purges older caches on the next visit. If an old install is stuck, delete the home-screen icon and re-add it.
+The new service worker (`folio-v1.5.0`) purges older caches on the next visit. If an old install is stuck, delete the home-screen icon and re-add it.
 
 ## First run
 Folio opens immediately with two seeded decks (a Brahms late-chamber-music deck and a Quick start). Everything autosaves to IndexedDB on the device. GitHub sync is optional and lives in **Settings → GitHub** — the app is never blocked by it.
